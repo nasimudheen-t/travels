@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-accent-violet: #6D5DF6;
+  --color-accent-violet-hover: #8B7BFF;
+  --color-bg-light: #FAFAFA;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-border-clean: #E5E7EB;
+
+  --font-sans: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+
+  --animate-float-slow: float-slow 8s ease-in-out infinite;
+  --animate-rotate-slow: rotate-slow 25s linear infinite;
+  --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(3deg); }
+  }
+  @keyframes rotate-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes pulse-subtle {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.03); }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #FAFAFA;
+  color: #0F172A;
+}
+
+/* Glassmorphism sphere style */
+.glass-sphere {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 60%, rgba(109, 93, 246, 0.05) 100%);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 
+    0 25px 50px -12px rgba(109, 93, 246, 0.12),
+    inset 0 4px 12px rgba(255, 255, 255, 0.6),
+    inset 0 -4px 12px rgba(109, 93, 246, 0.05);
+}
+
+.glass-sphere-blur {
+  background: radial-gradient(circle, rgba(109, 93, 246, 0.25) 0%, transparent 70%);
+  filter: blur(50px);
+}
+
+/* Glass Card */
+.minimal-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.minimal-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(109, 93, 246, 0.3);
+  box-shadow: 0 20px 40px -20px rgba(109, 93, 246, 0.1);
+}
+
+/* Underline Animation */
+.underline-hover {
+  position: relative;
+}
+.underline-hover::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: #0F172A;
+  transform-origin: bottom right;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.underline-hover:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Button hover effects */
+.btn-minimal-primary {
+  background-color: #0F172A;
+  color: #FFFFFF;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-minimal-primary:hover {
+  background-color: #1E293B;
+  transform: scale(1.02);
+  box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.3);
+}
+
+.btn-minimal-secondary {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #E5E7EB;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-minimal-secondary:hover {
+  background-color: #FAFAFA;
+  border-color: #D1D5DB;
+  transform: scale(1.02);
+}
+
+/* Scroll progress bar */
+.scroll-progress-bar-minimal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #6D5DF6;
+  transform-origin: 0%;
+  z-index: 9999;
+}
